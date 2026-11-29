@@ -13,9 +13,13 @@ var FILES_FAST = ['fast6.cls', 'p8s10.cls', 'diag2.cls', 'mid2.cls', 'wing3.cls'
 var FILES_ALL = FILES_FAST.concat(['c12x.cls', 'p9.cls', 'eg8.cls', 'diag_x10.cls', 'mid_x10.cls', 'wing_d6c.cls']);
 var data = {};
 
+var REMOTE_TABLES = ['diag_x10.cls', 'eg8.cls', 'mid_x10.cls', 'p9.cls'];
+var REMOTE_DATA_BASE = 'https://cdn.jsdelivr.net/gh/neichen/cube-solver@1e8fa85acd1012e0a7d01616990e7be39ba21028/vendor/gullicube/data/';
+
 function fetchAll(list) {
   return Promise.all(list.filter(function (f) { return !data[f]; }).map(function (f) {
-    return fetch(BASE + 'data/' + f).then(function (r) { if (!r.ok) throw new Error(f + ': HTTP ' + r.status); return r.arrayBuffer(); })
+    var url = REMOTE_TABLES.indexOf(f) !== -1 ? REMOTE_DATA_BASE + f : BASE + 'data/' + f;
+    return fetch(url, { mode: 'cors' }).then(function (r) { if (!r.ok) throw new Error(f + ': HTTP ' + r.status); return r.arrayBuffer(); })
       .then(function (b) { data[f] = new Uint8Array(b); });
   }));
 }
