@@ -144,6 +144,7 @@ main{max-width:1240px;margin:auto;padding:10px 22px 34px;display:grid;grid-templ
 .cube-2{--count:2}
 .cube-3{--count:3}
 .cube-4{--count:4}
+.cube-5{--count:5}
 .mode-card:focus-visible{
  outline:3px solid var(--cyan);
  outline-offset:4px;
@@ -253,6 +254,21 @@ main{max-width:1240px;margin:auto;padding:10px 22px 34px;display:grid;grid-templ
     <span class="mode-description">Enter your scrambled 4×4 and follow its animated solution.</span>
     <span class="mode-action">Open 4×4 solver →</span>
    </button>
+
+   <button class="mode-card" type="button" data-cube-size="5">
+    <span class="mode-chip">5 × 5 × 5</span>
+    <span class="cube-preview" aria-hidden="true">
+     <span class="cube-model cube-5">
+      <span class="cube-face cube-front"></span>
+      <span class="cube-face cube-right"></span>
+      <span class="cube-face cube-top"></span>
+     </span>
+    </span>
+    <span class="mode-number">5×5</span>
+    <span class="mode-title">5×5 Cube</span>
+    <span class="mode-description">Enter your scrambled 5×5 and follow its animated solution.</span>
+    <span class="mode-action">Open 5×5 solver →</span>
+   </button>
   </div>
 
  <div class="home-footer">
@@ -276,7 +292,8 @@ main{max-width:1240px;margin:auto;padding:10px 22px 34px;display:grid;grid-templ
    <select id="cubeSize" class="hide" tabindex="-1" aria-hidden="true">
     <option value="3" selected>3×3</option>
     <option value="2">2×2</option>
-     <option value="4">4×4</option> </select>
+     <option value="4">4×4</option>
+     <option value="5">5×5</option> </select>
  <div class="kicker">Step 1 · Enter your cube on the model</div>
  <h2>Paint the 3D cube</h2>
  <p class="intro">The cube starts with its six normal Rubik’s Cube colours. Choose a colour, then click only the stickers whose colours are different on your scrambled cube. Each click changes that sticker on the 3D model immediately. Use ← → ↑ ↓ to rotate the whole cube and reveal the other faces. For the standard colour layout, hold your real cube with white on top, green in front and red on the right.</p>
@@ -387,6 +404,63 @@ function request4x4Solution(faces){
    requestId,
    faces
   });
+ });
+}
+let solver5x5RequestId=0;
+function request5x5Solution(faceletString,fast=true){
+ return new Promise((resolve,reject)=>{
+  const worker=new Worker(new URL('./puzzles/nxn/gullicube.worker.js',import.meta.url));
+  const requestId=++solver5x5RequestId;
+  let finished=false,started=false;
+  const timeoutId=setTimeout(()=>fail(new Error('The 5×5 solver took too long. Please try again.')),180000);
+  function cleanup(){clearTimeout(timeoutId);worker.terminate();}
+  function fail(error){
+   if(finished)return;
+   finished=true;
+   cleanup();
+   reject(error);
+  }
+  function succeed(moves){
+   if(finished)return;
+   finished=true;
+   cleanup();
+   resolve(moves);
+  }
+  worker.onerror=event=>{
+   fail(new Error(event.message||'The 5×5 solving engine failed to load. Check the connection and try again.'));
+  };
+  worker.onmessage=event=>{
+   const data=event.data||{};
+   if(data.id!==requestId)return;
+   if(Object.prototype.hasOwnProperty.call(data,'isolated')){
+    if(!data.isolated){
+     fail(new Error('The 5×5 solver needs cross-origin isolation. Reload the latest feature-branch preview and try again.'));
+     return;
+    }
+    if(!started){
+     started=true;
+     worker.postMessage({id:requestId,cmd:'solve',payload:{n:5,facelets:faceletString,fast:fast,time:16}});
+    }
+    return;
+   }
+   if(data.progress){
+    if(data.progress.stage==='download')setStatus('Loading the 5×5 solver tables…');
+    else if(data.progress.stage==='prep')setStatus('Preparing the 5×5 solving engine…');
+    else if(data.progress.stage==='search')setStatus('Searching for a 5×5 solution…');
+    if(Number.isFinite(data.progress.best))setStatus('Best 5×5 solution found so far: '+data.progress.best+' moves…');
+    return;
+   }
+   if(data.ok){
+    if(!Array.isArray(data.moves)||data.moves.some(move=>typeof move!=='string')){
+     fail(new Error('The 5×5 solver returned an invalid move list.'));
+     return;
+    }
+    succeed(data.moves);
+   }else if(data.ok===false){
+    fail(new Error(data.error||'The 5×5 solver could not solve this cube.'));
+   }
+  };
+  worker.postMessage({id:requestId,cmd:'init'});
  });
 }
 const palette=$('palette'),status=$('status');
@@ -601,12 +675,30 @@ renderer.domElement.addEventListener('pointerup',e=>{if(!dragging)return;const d
 renderer.domElement.addEventListener('pointercancel',()=>{dragging=false;pointerStart=null;lastPointer=null;});
 function invalidateSolution(){alreadySolved=false;if(solution.length||!editing){stopPlayback();solution=[];stepIndex=0;$('solution').textContent='Move instructions will appear here after the cube is checked.';setControlState(false);updateProgress();}}
 function getSolverString(){
- const unpainted=FACES.reduce((n,f)=>n+facelets[f].filter(c=>c===BLANK).length,0);if(unpainted)throw new Error(`${unpainted} stickers are still grey. Paint all 54 stickers before solving.`);
- const centres={};for(const f of FACES){const c=facelets[f][4];if(!COLORS[c]||c===BLANK)throw new Error('Paint all six centre stickers first.');if(centres[c])throw new Error('The six centre stickers must all be different colours. Check the middle sticker on each face.');centres[c]=f;}
- const counts={};for(const f of FACES)for(const c of facelets[f])counts[c]=(counts[c]||0)+1;for(const c of Object.keys(COLORS).filter(c=>c!==BLANK))if(counts[c]!==9)throw new Error(`${COLORS[c].name} appears ${counts[c]||0} times. Each colour must appear exactly 9 times.`);
- const colourToFace={};for(const f of FACES)colourToFace[facelets[f][4]]=f;return FACES.map(f=>facelets[f].map(c=>{if(!colourToFace[c])throw new Error('A sticker colour does not match one of the six centre colours.');return colourToFace[c];}).join('')).join('');
+ const perFace=stickersPerFace();
+ const centreIndex=Math.floor(perFace/2);
+ const unpainted=FACES.reduce((n,f)=>n+facelets[f].filter(c=>c===BLANK).length,0);
+ if(unpainted)throw new Error(`${unpainted} stickers are still grey. Paint all ${perFace*6} stickers before solving.`);
+ const centres={};
+ for(const f of FACES){
+  const c=facelets[f][centreIndex];
+  if(!COLORS[c]||c===BLANK)throw new Error('Paint all six centre stickers first.');
+  if(centres[c])throw new Error('The six centre stickers must all be different colours. Check the middle sticker on each face.');
+  centres[c]=f;
+ }
+ const counts={};
+ for(const f of FACES)for(const c of facelets[f])counts[c]=(counts[c]||0)+1;
+ for(const c of Object.keys(COLORS).filter(c=>c!==BLANK)){
+  if(counts[c]!==perFace)throw new Error(`${COLORS[c].name} appears ${counts[c]||0} times. Each colour must appear exactly ${perFace} times.`);
+ }
+ const colourToFace={};
+ for(const f of FACES)colourToFace[facelets[f][centreIndex]]=f;
+ return FACES.map(f=>facelets[f].map(c=>{
+  if(!colourToFace[c])throw new Error('A sticker colour does not match one of the six centre colours.');
+  return colourToFace[c];
+ }).join('')).join('');
 }
- function get2x2Faces(){
+function get2x2Faces(){
  const faces={};
 
  for(const f of FACES){
@@ -672,14 +764,12 @@ function get4x4Faces(){
  return faces;
 }
 function parseMove(move){
- const token=String(move).trim();
+ const token=String(move).trim().replace(/[’`´′]/g,"'");
 
  const rotation=token.match(/^([xyz])([2']?)$/);
-
  if(rotation){
   const axis=rotation[1];
   const suffix=rotation[2];
-
   return {
    face:({x:'R',y:'U',z:'F'})[axis],
    axis,
@@ -692,39 +782,41 @@ function parseMove(move){
   };
  }
 
-   const match=token.match(/^([2-5])?([URFDLB])(w)?([2']?)$/);
-
-  if(!match){
-   throw new Error(`Unsupported cube move: ${token}`);
-  }
-
-  const [,depthPrefix,face,wideSuffix,suffix]=match;
-
+ const middle=token.match(/^([MES])([2']?)$/);
+ if(middle){
+  const face=({M:'L',E:'D',S:'F'})[middle[1]];
   const axis={R:'x',L:'x',U:'y',D:'y',F:'z',B:'z'}[face];
   const layer={R:1,L:-1,U:1,D:-1,F:1,B:-1}[face];
-
   let sign={R:-1,L:1,U:-1,D:1,F:-1,B:1}[face];
-
-  if(suffix==="'")sign*=-1;
-
-  const depth=depthPrefix
-   ?Number(depthPrefix)
-   :(wideSuffix?2:1);
-
+  if(middle[2]==="'")sign*=-1;
   return {
-   face,
-   axis,
-   layer,
-   sign,
-   depth,
-   turns:suffix==='2'?2:1,
-   rotation:false,
-   slice:Boolean(depthPrefix&&!wideSuffix),
-   wide:Boolean(wideSuffix)
+   face,axis,layer,sign,depth:(cubeSize+1)/2,
+   turns:middle[2]==='2'?2:1,
+   rotation:false,slice:true,wide:false,middle:true,sliceName:middle[1]
   };
  }
 
- function rotateQuarter(v,axis,sign){
+ const match=token.match(/^([2-5])?([URFDLBurfdlb])(w)?([2']?)$/);
+ if(!match)throw new Error(`Unsupported cube move: ${token}`);
+
+ const [,depthPrefix,rawFace,wideSuffix,suffix]=match;
+ const face=rawFace.toUpperCase();
+ const wide=Boolean(wideSuffix)||rawFace!==face;
+ const axis={R:'x',L:'x',U:'y',D:'y',F:'z',B:'z'}[face];
+ const layer={R:1,L:-1,U:1,D:-1,F:1,B:-1}[face];
+ let sign={R:-1,L:1,U:-1,D:1,F:-1,B:1}[face];
+ if(suffix==="'")sign*=-1;
+
+ const depth=depthPrefix?Number(depthPrefix):(wide?2:1);
+ return {
+  face,axis,layer,sign,depth,
+  turns:suffix==='2'?2:1,
+  rotation:false,
+  slice:Boolean(depthPrefix&&!wide),
+  wide
+ };
+}
+function rotateQuarter(v,axis,sign){
   const [x,y,z]=v;
 
   if(axis==='x')return sign>0?[x,-z,y]:[x,z,-y];
@@ -1001,12 +1093,16 @@ function describeMove(m){
   ?'180° — a half-turn (two quarter-turns)'
   :`90° ${suffix==="'"?'anticlockwise':'clockwise'}`;
 
+ if(parsed.middle){
+  return `Turn the central ${parsed.sliceName} slice ${turn}.`;
+ }
+
  if(parsed.slice){
   return `Turn the inner layer next to the ${faceName} face (${FACE_NAMES[face]}) ${turn}.`;
  }
 
  if(parsed.wide){
-  return `Turn the two-layer wide section on the ${faceName} side (${FACE_NAMES[face]}) ${turn}.`;
+  return `Turn the ${parsed.depth}-layer wide section on the ${faceName} side (${FACE_NAMES[face]}) ${turn}.`;
  }
 
  return `Turn the ${faceName} face (${FACE_NAMES[face]}) ${turn}, looking straight at that face.`;
@@ -1279,7 +1375,74 @@ $('solve').addEventListener('click',()=>{
 
   return;
  }
- const changedCount=FACES.reduce((n,f)=>n+facelets[f].filter((c,i)=>c!==DEFAULT[f]).length,0);
+ 
+ if(cubeSize===5){
+  const changedCount=FACES.reduce((n,f)=>n+facelets[f].filter(c=>c!==DEFAULT[f]).length,0);
+  if(changedCount===0){
+   setStatus('No scrambled colours have been entered yet. Change the stickers to match your scrambled 5×5 cube, then try again.','error');
+   return;
+  }
+  $('solve').disabled=true;
+  setControlState(false);
+  setStatus('Checking all 150 stickers and preparing the 5×5 solving engine…');
+  setTimeout(async()=>{
+   try{
+    const faceString=getSolverString();
+    const centreIndex=12;
+    for(const f of FACES){
+     if(facelets[f][centreIndex]!==DEFAULT[f]){
+      throw new Error('Please keep the standard 5×5 orientation: white on top, green in front, and red on the right. The six fixed centre colours must match those faces.');
+     }
+    }
+    const moves=await request5x5Solution(faceString,true);
+    if(!Array.isArray(moves)||moves.some(move=>typeof move!=='string')){
+     throw new Error('The 5×5 solver returned an invalid move list.');
+    }
+    const simulated=simulateMovesOnStickers(facelets,moves);
+    const colourToFace={};
+    for(const f of FACES)colourToFace[DEFAULT[f]]=f;
+    const simulatedString=stateToSolverString(simulated,colourToFace);
+    const solvedString=FACES.map(f=>f.repeat(25)).join('');
+    if(simulatedString!==solvedString){
+     throw new Error('The independent 150-sticker move check did not end with six solved faces. No animation was started.');
+    }
+    buildCubeFromFacelets(facelets);
+    if(!statesMatch(facelets,getRenderedFacelets())){
+     throw new Error('The 3D cube display does not match the entered 5×5 stickers. No solution animation was started.');
+    }
+    solution=moves;
+    stepIndex=0;
+    editing=false;
+    alreadySolved=moves.length===0;
+    $('edit').classList.remove('hide');
+    $('canvasHint').textContent='The same 3D cube is performing the 5×5 solution, including inner-layer and wide turns.';
+    setStatus(solution.length
+     ?`Fast 5×5 solution found and independently verified: ${solution.length} moves. Starting the 3D animation…`
+     :'Your 5×5 cube is already solved. No moves are needed.','good');
+    $('solution').textContent=solution.length
+     ?`VERIFIED FAST 5×5 SOLUTION · ${solution.length} moves\\n`+solution.join('   ')
+     :'Already solved — no moves needed.';
+    updateProgress();
+    setControlState(solution.length>0);
+    $('restart').disabled=!solution.length;
+    if(solution.length){
+     playing=true;
+     $('play').textContent='▶ Playing';
+     setControlState(true);
+     setTimeout(()=>{if(playing)doForward();},300);
+    }else{
+     setControlState(false);
+    }
+   }catch(e){
+    setStatus(e.message||'The 5×5 cube could not be solved. Check the stickers you painted.','error');
+   }finally{
+    $('solve').disabled=false;
+   }
+  },50);
+  return;
+ }
+
+const changedCount=FACES.reduce((n,f)=>n+facelets[f].filter((c,i)=>c!==DEFAULT[f]).length,0);
  if(changedCount===0){setStatus('No scrambled colours have been entered yet. This 3D cube is still in its normal solved colour layout. Change the stickers to match your scrambled cube, then try again.','error');return;}
  let faceString,colourToFace={};try{faceString=getSolverString();for(const f of FACES)colourToFace[facelets[f][4]]=f;}catch(e){setStatus(e.message,'error');return;}
  if(!window.Cube||typeof window.Cube.initSolver!=='function'){setStatus('The solving engine did not load. Check your internet connection and reload this page.','error');return;}
@@ -1329,12 +1492,15 @@ $('cubeSize').addEventListener('change',()=>{
 
  resetFacelets();
  buildCubeFromFacelets(facelets);
+ updateColourCounts();
 
  $('edit').classList.add('hide');
  $('solution').textContent='Move instructions will appear here after the cube is checked.';
 
-   const is2x2=cubeSize===2;
-  const is4x4=cubeSize===4;
+ const is2x2=cubeSize===2;
+ const is4x4=cubeSize===4;
+ const is5x5=cubeSize===5;
+
  document.querySelector('.tag').textContent=
   `${cubeSize} × ${cubeSize} × ${cubeSize} · 3D INPUT + SOLVER`;
 
@@ -1342,7 +1508,9 @@ $('cubeSize').addEventListener('change',()=>{
   ?'Enter your scrambled 2×2 cube by changing the stickers that differ. Choose a colour, click the matching stickers on the 3D model, and use the view buttons or arrow keys to reach all six faces. Hold your real cube with white on top, green in front and red on the right.'
   :is4x4
    ?'Enter your scrambled 4×4 cube by changing the stickers that differ. Use the view buttons or arrow keys to reach all six faces. Keep the standard orientation: white on top, green in front and red on the right. The 4×4 has movable centre pieces, so keep this orientation while entering the colours.'
-   :'The cube starts with its six normal Rubik’s Cube colours. Choose a colour, then click only the stickers whose colours are different on your scrambled cube. Each click changes that sticker on the 3D model immediately. Use ← → ↑ ↓ to rotate the whole cube and reveal the other faces. For the standard colour layout, hold your real cube with white on top, green in front and red on the right.';
+   :is5x5
+    ?'Enter your scrambled 5×5 cube by changing the stickers that differ. Use the view buttons or arrow keys to reach all six faces. Keep the standard orientation: white on top, green in front and red on the right. The 5×5 has fixed centre stickers, so keep those centre colours on their correct faces.'
+    :'The cube starts with its six normal Rubik’s Cube colours. Choose a colour, then click only the stickers whose colours are different on your scrambled cube. Each click changes that sticker on the 3D model immediately. Use ← → ↑ ↓ to rotate the whole cube and reveal the other faces. For the standard colour layout, hold your real cube with white on top, green in front and red on the right.';
 
  const tips=document.querySelectorAll('.tip');
 
@@ -1350,23 +1518,30 @@ $('cubeSize').addEventListener('change',()=>{
   ?'<strong>How to enter it:</strong> A 2×2 cube has no centre stickers. Keep the standard orientation: white on top, green in front and red on the right. Change only the stickers that differ from your real cube.'
   :is4x4
    ?'<strong>How to enter it:</strong> A 4×4 has no fixed centre stickers. Keep white on top, green in front and red on the right as you enter the colours. Change only stickers that differ from your real cube.'
-   :'<strong>How to enter it:</strong> The 3D cube starts solved and fully coloured. Select a colour and click a sticker only when that sticker is a different colour on your real scrambled cube. You do not need to repaint stickers that already match. Rotate the cube to reach all six faces. Keep the centre colours in the same positions as your real cube; they identify the faces.';
+   :is5x5
+    ?'<strong>How to enter it:</strong> A 5×5 has fixed centre stickers. Keep white on top, green in front and red on the right. Change only the stickers that differ from your real cube, including the 24 stickers around each fixed centre.'
+    :'<strong>How to enter it:</strong> The 3D cube starts solved and fully coloured. Select a colour and click a sticker only when that sticker is a different colour on your real scrambled cube. You do not need to repaint stickers that already match. Rotate the cube to reach all six faces. Keep the centre colours in the same positions as your real cube; they identify the faces.';
 
  tips[1].innerHTML=is2x2
   ?'<strong>Important:</strong> A 2×2 has no centre stickers. The solver checks the corner pieces and their orientation to determine whether your entered cube is physically possible.'
   :is4x4
    ?'<strong>Important:</strong> The 4×4 solver uses the standard colour layout: white opposite yellow, red opposite orange, and green opposite blue. Centre pieces can move, so do not use their current positions to decide which face is which.'
-   :'<strong>Important:</strong> For a standard cube, the usual centre layout is white opposite yellow, red opposite orange, and green opposite blue. This solver reads the centre colours you entered, so it can work out which face each colour belongs to.';
+   :is5x5
+    ?'<strong>Important:</strong> The 5×5 uses fixed centre colours. Keep white opposite yellow, red opposite orange, and green opposite blue, with white on top, green in front and red on the right.'
+    :'<strong>Important:</strong> For a standard cube, the usual centre layout is white opposite yellow, red opposite orange, and green opposite blue. This solver reads the centre colours you entered, so it can work out which face each colour belongs to.';
+
  updateProgress();
  setControlState(false);
  updateViewIndicator();
 
-    $('demo').classList.toggle('hide',is2x2||is4x4);
+ $('demo').classList.toggle('hide',is2x2||is4x4||is5x5);
 
-  $('canvasHint').textContent=is2x2
-   ?'Click stickers that differ from your real 2×2 cube · changes appear immediately'
-   :is4x4
-    ?'Click stickers that differ from your real 4×4 cube · changes appear immediately'
+ $('canvasHint').textContent=is2x2
+  ?'Click stickers that differ from your real 2×2 cube · changes appear immediately'
+  :is4x4
+   ?'Click stickers that differ from your real 4×4 cube · changes appear immediately'
+   :is5x5
+    ?'Click stickers that differ from your real 5×5 cube · changes appear immediately'
     :'Click any sticker that differs from your real cube · changes appear immediately';
 });
   // Homepage navigation
