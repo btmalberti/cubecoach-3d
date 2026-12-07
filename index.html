@@ -3,32 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<!-- Search engine and social sharing metadata -->
-<meta name="description" content="Solve a scrambled 2×2 or 3×3 Rubik’s Cube online for free. Enter colours on an interactive 3D cube and follow a checked, animated solution step by step.">
-<meta name="robots" content="index,follow">
-<link rel="canonical" href="https://cubecoach-3d.pages.dev/">
-<meta name="theme-color" content="#0c1422">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="CubeCoach 3D">
-<meta property="og:title" content="Free 2×2 &amp; 3×3 Rubik’s Cube Solver Online | CubeCoach 3D">
-<meta property="og:description" content="Enter a scrambled 2×2 or 3×3 cube on an interactive 3D model and follow its checked solution, one animated move at a time. Free to use.">
-<meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="CubeCoach 3D — Free 2×2 &amp; 3×3 Rubik’s Cube Solver">
-<meta name="twitter:description" content="Solve your scrambled 2×2 or 3×3 Rubik’s Cube online with an interactive 3D cube and animated, checked moves.">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "CubeCoach 3D",
-  "url": "https://cubecoach-3d.pages.dev/",
-  "description": "A free online 2×2 and 3×3 Rubik’s Cube solver. Enter a scrambled cube on an interactive 3D model and follow the solution with step-by-step animations.",
-  "applicationCategory": "EducationalApplication",
-  "operatingSystem": "Any",
-  "browserRequirements": "Requires a modern web browser and JavaScript",
-  "isAccessibleForFree": true
-}
-</script>
-<title>Free 2×2 &amp; 3×3 Rubik’s Cube Solver Online | CubeCoach 3D</title>
+<title>CubeCoach 3D — Rubik's Cube Solver</title>
 <style>
 :root{--bg:#0c1422;--panel:#18253a;--line:#354b68;--text:#f5f8fd;--muted:#afbdd1;--cyan:#6bdcf0;--green:#8ce5af;--gold:#ffd27a;--red:#ff9e9e}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#2c4565 0,#142239 43%,var(--bg) 82%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
@@ -36,247 +11,14 @@ header{max-width:1240px;margin:auto;padding:22px 22px 12px;display:flex;justify-
 main{max-width:1240px;margin:auto;padding:10px 22px 34px;display:grid;grid-template-columns:minmax(275px,.72fr) minmax(440px,1.28fr);gap:18px}.panel{min-width:0;background:linear-gradient(145deg,#1c2b42f2,#121d30f5);border:1px solid var(--line);border-radius:19px;padding:18px;box-shadow:0 16px 44px #0004}
 .kicker{font-size:11px;text-transform:uppercase;letter-spacing:1.25px;color:var(--cyan);font-weight:850;margin-bottom:5px}h2{font-size:19px;margin:0 0 5px}.intro{font-size:13px;color:var(--muted);margin:0 0 14px}.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}.swatch{border:2px solid #ffffff38;border-radius:10px;padding:8px 5px;display:flex;align-items:center;justify-content:center;gap:7px;font-weight:800;cursor:pointer;color:#111827;min-height:42px}.swatch.active{outline:3px solid var(--cyan);outline-offset:2px}.dot{width:15px;height:15px;border-radius:4px;border:1px solid #0004;display:inline-block;flex:0 0 auto}.tip{background:#101b2c;border:1px solid #344963;border-radius:11px;padding:11px 12px;color:#c1cee0;font-size:12px;margin-top:12px}.tip strong{color:#f2f6fc}.view-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:12px}.view-btn{border:1px solid #435a78;background:#253650;color:#e7eff9;border-radius:9px;padding:8px 5px;font-weight:750;cursor:pointer;font-size:12px}.view-btn:hover{background:#304865}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.btn{border:0;border-radius:11px;padding:10px 13px;font-weight:850;cursor:pointer;background:var(--cyan);color:#0c1724;transition:filter .12s,transform .12s}.btn:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:#344a67;color:#f2f7fc}.btn:disabled{opacity:.4;cursor:not-allowed}.status{min-height:42px;margin-top:12px;font-size:13px;color:var(--gold)}.counts{color:var(--muted);font-size:12px;line-height:1.7;margin-top:7px}.right{display:flex;flex-direction:column}.stage-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}.stage-head small{color:var(--muted);font-size:12px}#scene{height:440px;width:100%;border-radius:15px;overflow:hidden;background:radial-gradient(circle at 50% 42%,#314b6b,#111b2b 73%);margin-top:10px;touch-action:none;cursor:grab}#scene:active{cursor:grabbing}#scene canvas{display:block;width:100%;height:100%}.hint3d{text-align:center;color:var(--muted);font-size:11px;margin-top:5px}.view-indicator{text-align:center;margin-top:10px;padding:8px 10px;border:1px solid #415a78;background:#14233a;border-radius:10px;color:#f4f8ff;font-size:13px;font-weight:850;letter-spacing:.2px}.orbit-pad{display:grid;grid-template-columns:repeat(3,42px);grid-template-rows:repeat(2,36px);gap:5px;justify-content:center;align-items:center;margin:9px auto 1px}.orbit-pad button{height:36px;border:1px solid #48617f;border-radius:9px;background:#263a55;color:#f4f8ff;font-size:18px;font-weight:900;cursor:pointer}.orbit-pad button:hover{background:#365475}.orbit-pad .up{grid-column:2;grid-row:1}.orbit-pad .left{grid-column:1;grid-row:2}.orbit-pad .down{grid-column:2;grid-row:2}.orbit-pad .right{grid-column:3;grid-row:2}.move-card{margin-top:13px;padding:13px 15px;background:#0e1828;border:1px solid #34465e;border-radius:14px;text-align:center}.move-number{font-size:12px;color:var(--muted)}.move-main{font-size:31px;font-weight:950;line-height:1.25;color:var(--cyan);letter-spacing:.5px}.move-instruction{font-size:14px;font-weight:750}.move-detail{font-size:12px;color:var(--muted);margin-top:3px}.controls{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:12px}.controls .btn{min-width:87px}.progress{height:8px;background:#09111d;border-radius:10px;overflow:hidden;margin-top:14px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#63d9ef,#9f91ff);transition:width .18s}.readout{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:7px;color:var(--muted);font-size:12px}.readout select{background:#243650;color:white;border:1px solid #526a89;border-radius:7px;padding:5px}.solution{background:#101a2a;border:1px solid #30445f;border-radius:11px;margin-top:13px;padding:10px 12px;max-height:100px;overflow:auto;font:13px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;color:#e5edf8;word-break:break-word}.solution .current{color:var(--cyan);font-weight:950}.footer{font-size:11px;color:#91a1b8;margin-top:10px}.hide{display:none!important}
 @media(max-width:900px){main{grid-template-columns:1fr;padding:10px 14px 28px}header{padding:18px 14px 10px}#scene{height:380px}}@media(max-width:480px){.panel{padding:14px}#scene{height:330px}.view-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.swatch{font-size:12px}}
-  /* Home page styling */
-.home-screen{
- max-width:1000px;
- margin:0 auto;
- padding:34px 22px 64px;
- min-height:100vh;
- display:flex;
- flex-direction:column;
- justify-content:center;
-}
-.home-brand{
- display:flex;
- align-items:center;
- gap:13px;
- margin-bottom:55px;
-}
-.home-mark{
- width:54px;
- height:54px;
- display:grid;
- place-items:center;
- border-radius:17px;
- background:#1a2b42;
- border:1px solid #45617f;
- font-size:28px;
-}
-.home-brand h1{margin:0}
-.home-brand p{color:var(--muted);margin:5px 0 0}
-.home-intro{
- text-align:center;
- margin:0 auto 28px;
- max-width:680px;
-}
-.home-intro h2{
- font-size:clamp(27px,4vw,40px);
- margin:7px 0 9px;
-}
-.home-intro p{color:var(--muted)}
-.mode-grid{
- display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));
- gap:18px;
- max-width:850px;
- margin:0 auto;
- width:100%;
-}
-.mode-card{
- text-align:left;
- display:flex;
- flex-direction:column;
- gap:12px;
- min-height:230px;
- padding:24px;
- border:1px solid #405977;
- border-radius:20px;
- background:linear-gradient(145deg,#1d3049f5,#111e31f5);
- color:var(--text);
- cursor:pointer;
- box-shadow:0 18px 48px #0004;
- transition:transform .15s,border-color .15s;
- font:inherit;
-}
-.mode-card:hover{
- transform:translateY(-4px);
- border-color:var(--cyan);
-}/* 3D cube previews on the homepage */
-.cube-preview{
- height:112px;
- display:flex;
- align-items:center;
- justify-content:center;
- perspective:600px;
-}
-.cube-model{
- position:relative;
- width:84px;
- height:84px;
- transform-style:preserve-3d;
- transform:rotateX(-25deg) rotateY(-35deg);
-}
-.cube-face{
- position:absolute;
- width:84px;
- height:84px;
- border:4px solid #101827;
- border-radius:7px;
- box-shadow:0 7px 14px #0005;
- backface-visibility:hidden;
- background-size:calc(100% / var(--count)) calc(100% / var(--count));
- background-image:
-  linear-gradient(90deg,#101827 2px,transparent 2px),
-  linear-gradient(#101827 2px,transparent 2px);
-}
-.cube-front{
- background-color:#21a66a;
- transform:translateZ(42px);
-}
-.cube-right{
- background-color:#dc423c;
- transform:rotateY(90deg) translateZ(42px);
-}
-.cube-top{
- background-color:#f3f5ef;
- transform:rotateX(90deg) translateZ(42px);
-}
-.cube-2{--count:2}
-.cube-3{--count:3}
-.cube-4{--count:4}
-.mode-card:focus-visible{
- outline:3px solid var(--cyan);
- outline-offset:4px;
-}
-.mode-chip{
- border:1px solid #4b6688;
- border-radius:99px;
- padding:5px 10px;
- color:#dbe8f7;
- font-size:11px;
- font-weight:850;
-}
-.mode-number{
- color:var(--cyan);
- font-size:clamp(35px,5vw,49px);
- font-weight:950;
-}
-.mode-title{font-size:22px;font-weight:900}
-.mode-description{color:var(--muted);font-size:13px}
-.mode-action{
- margin-top:auto;
- color:var(--cyan);
- font-size:14px;
- font-weight:900;
-}
-.home-footer{
- text-align:center;
- color:#91a1b8;
- font-size:12px;
- margin-top:28px;
-}
-.solver-header-actions{
- display:flex;
- align-items:center;
- flex-wrap:wrap;
- gap:10px;
-}
-@media(max-width:640px){
- .home-screen{padding:24px 14px 40px}
- .home-brand{margin-bottom:40px}
- .mode-grid{grid-template-columns:1fr}
- .mode-card{min-height:185px;padding:20px}
-}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/cubejs@1.3.2/lib/cube.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/cubejs@1.3.2/lib/solve.js"></script>
-<meta name="google-site-verification" content="jJuRjhU7VQjyKaEpgXZ7Zh_CXY_zmsf6S6Mk-Co0G0w" />
 </head>
 <body>
-  <div id="homeScreen" class="home-screen">
- <div class="home-brand">
-  <div class="home-mark">🧩</div>
-  <div>
-   <h1>CubeCoach <span>3D</span></h1>
-   <p>Free online Rubik’s Cube solver</p>
-  </div>
- </div>
-
- <div class="home-intro">
-  <div class="kicker">CUBECOACH 3D</div>
-  <h2>Which cube would you like to solve?</h2>
-  <p>Choose your cube to open its own interactive 3D solver.</p>
- </div>
-
-  <div class="mode-grid">
-   <button class="mode-card" type="button" data-cube-size="2">
-    <span class="mode-chip">2 × 2 × 2</span>
-    <span class="cube-preview" aria-hidden="true">
-     <span class="cube-model cube-2">
-      <span class="cube-face cube-front"></span>
-      <span class="cube-face cube-right"></span>
-      <span class="cube-face cube-top"></span>
-     </span>
-    </span>
-    <span class="mode-number">2×2</span>
-    <span class="mode-title">2×2 Cube</span>
-    <span class="mode-description">Enter your scrambled 2×2 and follow its animated solution.</span>
-    <span class="mode-action">Open 2×2 solver →</span>
-   </button>
-
-   <button class="mode-card" type="button" data-cube-size="3">
-    <span class="mode-chip">3 × 3 × 3</span>
-    <span class="cube-preview" aria-hidden="true">
-     <span class="cube-model cube-3">
-      <span class="cube-face cube-front"></span>
-      <span class="cube-face cube-right"></span>
-      <span class="cube-face cube-top"></span>
-     </span>
-    </span>
-    <span class="mode-number">3×3</span>
-    <span class="mode-title">3×3 Cube</span>
-    <span class="mode-description">Enter your scrambled 3×3 and follow its animated solution.</span>
-    <span class="mode-action">Open 3×3 solver →</span>
-   </button>
-
-   <button class="mode-card" type="button" data-cube-size="4">
-    <span class="mode-chip">4 × 4 × 4</span>
-    <span class="cube-preview" aria-hidden="true">
-     <span class="cube-model cube-4">
-      <span class="cube-face cube-front"></span>
-      <span class="cube-face cube-right"></span>
-      <span class="cube-face cube-top"></span>
-     </span>
-    </span>
-    <span class="mode-number">4×4</span>
-    <span class="mode-title">4×4 Cube</span>
-    <span class="mode-description">Enter your scrambled 4×4 and follow its animated solution.</span>
-    <span class="mode-action">Open 4×4 solver →</span>
-   </button>
-  </div>
-
- <div class="home-footer">
-  Choose a cube to get started. You can return here whenever you like.
- </div>
-</div>
-
-<div id="solverScreen" class="hide">
-<header>
- <div>
-  <h1>🧩 CubeCoach <span>3D</span></h1>
-  <div class="subtitle">Match the stickers on your scrambled cube — then watch a fast, checked solution play itself.</div>
- </div>
- <div class="solver-header-actions">
-  <button class="btn secondary" id="backHome" type="button">← Home</button>
-  <div class="tag">3 × 3 × 3 · 3D INPUT + SOLVER</div>
- </div>
-</header>
-  <main>
+<header><div><h1>🧩 CubeCoach <span>3D</span></h1><div class="subtitle">Match the stickers on your scrambled cube — then watch a fast, checked solution play itself.</div></div><div class="tag">3 × 3 × 3 · 3D INPUT + SOLVER</div></header>
+<main>
 <section class="panel">
-   <select id="cubeSize" class="hide" tabindex="-1" aria-hidden="true">
-    <option value="3" selected>3×3</option>
-    <option value="2">2×2</option>
-     <option value="4">4×4</option> </select>
  <div class="kicker">Step 1 · Enter your cube on the model</div>
  <h2>Paint the 3D cube</h2>
  <p class="intro">The cube starts with its six normal Rubik’s Cube colours. Choose a colour, then click only the stickers whose colours are different on your scrambled cube. Each click changes that sticker on the 3D model immediately. Use ← → ↑ ↓ to rotate the whole cube and reveal the other faces. For the standard colour layout, hold your real cube with white on top, green in front and red on the right.</p>
@@ -311,10 +53,9 @@ main{max-width:1240px;margin:auto;padding:10px 22px 34px;display:grid;grid-templ
  <div class="footer">Keyboard: ← / → / ↑ / ↓ rotate the whole cube by 90° to reveal an adjacent face. Starting on white, press ↓ to show green. These controls do not turn a solving layer or change the cube's scrambled state. R/L = right/left · U/D = top/bottom · F/B = front/back.</div>
 </section>
 </main>
-</div>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-import size2x2 from 'https://cdn.jsdelivr.net/gh/ryakel/solvent@5e110cdc5b7dfce8f56b9e9e75e55864e4748e6a/src/sizes/size2x2.js';
+
 const FACES=['U','R','F','D','L','B']; // cube.js facelet order: URFDLB
 const BLANK='?';
 const COLORS={W:{name:'White',hex:'#f3f3ee'},Y:{name:'Yellow',hex:'#f5d51c'},R:{name:'Red',hex:'#d92734'},O:{name:'Orange',hex:'#f28a24'},G:{name:'Green',hex:'#16a45d'},B:{name:'Blue',hex:'#2865d8'},'?':{name:'Not painted',hex:'#657386'}};
@@ -328,125 +69,15 @@ const GEOM={
  B:{n:[0,0,-1],right:[-1,0,0],down:[0,-1,0],rot:[0,Math.PI,0]}
 };
 const $=id=>document.getElementById(id);
-  let cubeSize = 3;
 let selected='W',facelets={},solution=[],stepIndex=0,playing=false,busy=false,playTimer=null,solverReady=false,animationVersion=0,editing=true;
 let cubies=[],stickerMeshes=[],stickerMap={},dragging=false,pointerStart=null,lastPointer=null,alreadySolved=false;
-
-let solver4x4Worker=null;
-let solver4x4RequestId=0;
-let solver4x4Pending=null;
-
-function request4x4Solution(faces){
- return new Promise((resolve,reject)=>{
-  if(!solver4x4Worker){
-   solver4x4Worker=new Worker(
-    new URL('./solver4x4-worker.js',import.meta.url)
-   );
-
-   solver4x4Worker.onmessage=event=>{
-    const data=event.data||{};
-
-    if(!solver4x4Pending||data.requestId!==solver4x4Pending.requestId){
-     return;
-    }
-
-    const pending=solver4x4Pending;
-    solver4x4Pending=null;
-
-    if(data.type==='solved'){
-     pending.resolve(data.moves);
-    }else{
-     pending.reject(new Error(data.message||'The 4×4 solver could not solve this cube.'));
-    }
-   };
-
-   solver4x4Worker.onerror=()=>{
-    if(solver4x4Pending){
-     solver4x4Pending.reject(
-      new Error('The 4×4 solving engine failed to load. Check your internet connection and reload the page.')
-     );
-     solver4x4Pending=null;
-    }
-
-    solver4x4Worker?.terminate();
-    solver4x4Worker=null;
-   };
-  }
-
-  if(solver4x4Pending){
-   reject(new Error('A 4×4 solve is already running.'));
-   return;
-  }
-
-  const requestId=++solver4x4RequestId;
-
-  solver4x4Pending={requestId,resolve,reject};
-
-  solver4x4Worker.postMessage({
-   type:'solve',
-   requestId,
-   faces
-  });
- });
-}
 const palette=$('palette'),status=$('status');
-  function setStatus(message,type='info'){
- status.textContent=message;
- const statusColours={
-  good:'var(--green)',
-  error:'var(--red)',
-  warn:'var(--gold)'
- };
- status.style.color=statusColours[type]||'var(--gold)';
-}
-
-function setControlState(enabled){
- const hasSolution=solution.length>0;
-
- $('previous').disabled=!enabled||!hasSolution||stepIndex<=0;
- $('play').disabled=!enabled||!hasSolution||playing;
- $('next').disabled=!enabled||!hasSolution||stepIndex>=solution.length;
- $('pause').disabled=!enabled||!playing;
- $('restart').disabled=!enabled||!hasSolution;
-}
-function stickersPerFace(){return cubeSize*cubeSize;}
-
-function resetFacelets(){
- facelets={};
- for(const f of FACES){
-  facelets[f]=Array(stickersPerFace()).fill(DEFAULT[f]);
- }
- alreadySolved=false;
-}
-
-function updateColourCounts(){
- const perFace=stickersPerFace(),counts={};
- let changed=0;
- for(const f of FACES)for(let i=0;i<perFace;i++){
-  const c=facelets[f][i];
-  counts[c]=(counts[c]||0)+1;
-  if(c!==DEFAULT[f])changed++;
- }
- const parts=Object.keys(COLORS).filter(c=>c!==BLANK)
-  .map(c=>`${COLORS[c].name}: ${counts[c]||0}/${perFace}`);
- $('counts').textContent=`Changed stickers: ${changed} · `+parts.join(' · ');
-}
-
+function setStatus(msg,kind='warn'){status.textContent=msg;status.style.color=kind==='good'?'#8ce5af':kind==='error'?'#ff9e9e':'#ffd27a';}
+function resetFacelets(){facelets={};for(const f of FACES)facelets[f]=Array(9).fill(DEFAULT[f]);alreadySolved=false;}
 function vec(a){return new THREE.Vector3(a[0],a[1],a[2]);}
-
-function renderPalette(){
- palette.innerHTML='';
- for(const [code,data] of Object.entries(COLORS).filter(([code])=>code!==BLANK)){
-  const b=document.createElement('button');
-  b.className='swatch'+(selected===code?' active':'');
-  b.style.background=data.hex;
-  b.setAttribute('aria-pressed',selected===code?'true':'false');
-  b.innerHTML=`<span class="dot" style="background:${data.hex}"></span>${data.name}`;
-  b.addEventListener('click',()=>{selected=code;renderPalette()});
-  palette.appendChild(b);
- }
- if($('brushState'))$('brushState').textContent=`Selected paint colour: ${COLORS[selected].name} · click a sticker on the 3D cube`;
-}function stickerRotation(face){const r=GEOM[face].rot;return new THREE.Euler(r[0],r[1],r[2]);}
+function renderPalette(){palette.innerHTML='';for(const [code,data] of Object.entries(COLORS).filter(([code])=>code!==BLANK)){ const b=document.createElement('button');b.className='swatch'+(selected===code?' active':'');b.style.background=data.hex;b.setAttribute('aria-pressed',selected===code?'true':'false');b.innerHTML=`<span class="dot" style="background:${data.hex}"></span>${data.name}`;b.addEventListener('click',()=>{selected=code;renderPalette()});palette.appendChild(b);}if($('brushState'))$('brushState').textContent=`Selected paint colour: ${COLORS[selected].name} · click a sticker on the 3D cube`;}
+function updateColourCounts(){const counts={};let changed=0;for(const f of FACES)for(let i=0;i<9;i++){const c=facelets[f][i];counts[c]=(counts[c]||0)+1;if(c!==DEFAULT[f])changed++;}const parts=Object.keys(COLORS).filter(c=>c!==BLANK).map(c=>`${COLORS[c].name}: ${counts[c]||0}/9`);$('counts').textContent=`Changed stickers: ${changed}  ·  `+parts.join('  ·  '); }
+function stickerRotation(face){const r=GEOM[face].rot;return new THREE.Euler(r[0],r[1],r[2]);}
 const scene=new THREE.Scene();
 const camera=new THREE.PerspectiveCamera(36,1,.1,100);camera.position.set(0,0,8.2);camera.up.set(0,1,0);camera.lookAt(0,0,0);
 const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,2));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;$('scene').appendChild(renderer.domElement);
@@ -456,59 +87,16 @@ const bodyMat=new THREE.MeshStandardMaterial({color:0x10141c,roughness:.48,metal
 const stickerMats={};for(const [code,data] of Object.entries(COLORS))stickerMats[code]=new THREE.MeshStandardMaterial({color:data.hex,roughness:.34,metalness:.01});
 const bodyGeo=new THREE.BoxGeometry(.98,.98,.98),stickerGeo=new THREE.PlaneGeometry(.84,.84);
 function buildCubeFromFacelets(state){
- animationVersion++;
- busy=false;
- while(cubeRoot.children.length)cubeRoot.remove(cubeRoot.children[0]);
- cubies=[];
- stickerMeshes=[];
- stickerMap={};
-
+ animationVersion++;busy=false;while(cubeRoot.children.length)cubeRoot.remove(cubeRoot.children[0]);cubies=[];stickerMeshes=[];stickerMap={};
  const lookup={};
-   const coords=Array.from(
-   {length:cubeSize},
-   (_,i)=>i-(cubeSize-1)/2
-  );
-
- const keyOf=p=>p.map(v=>Number(v.toFixed(2))).join(',');
-
- for(const x of coords)for(const y of coords)for(const z of coords){
-  const g=new THREE.Group();
-  g.position.set(x*1.02,y*1.02,z*1.02);
-  g.add(new THREE.Mesh(bodyGeo,bodyMat));
-  g.userData.grid={x,y,z};
-  cubeRoot.add(g);
-  cubies.push(g);
-  lookup[keyOf([x,y,z])]=g;
+ for(let x=-1;x<=1;x++)for(let y=-1;y<=1;y++)for(let z=-1;z<=1;z++){
+  const g=new THREE.Group();g.position.set(x*1.02,y*1.02,z*1.02);g.add(new THREE.Mesh(bodyGeo,bodyMat));g.userData.grid={x,y,z};cubeRoot.add(g);cubies.push(g);lookup[`${x},${y},${z}`]=g;
  }
-
- const size=cubeSize;
- const layerOffset=(size-1)/2;
-
- for(const f of FACES){
-  const basis=GEOM[f];
-  for(let i=0;i<stickersPerFace();i++){
-   const row=Math.floor(i/size);
-   const col=i%size;
-
-   const p=vec(basis.n).multiplyScalar(layerOffset)
-    .addScaledVector(vec(basis.right),col-layerOffset)
-    .addScaledVector(vec(basis.down),row-layerOffset);
-
-   const cubie=lookup[keyOf([p.x,p.y,p.z])];
-   if(!cubie)throw new Error('Could not build a cube sticker.');
-
-   const sticker=new THREE.Mesh(stickerGeo,stickerMats[state[f][i]]);
-   sticker.position.copy(vec(basis.n)).multiplyScalar(.502);
-   sticker.rotation.copy(stickerRotation(f));
-   sticker.userData={face:f,index:i,colour:state[f][i]};
-   cubie.add(sticker);
-   stickerMeshes.push(sticker);
-   stickerMap[`${f}${i}`]=sticker;
-  }
- }
-
- cubeRoot.rotation.set(Math.PI/2,0,0);
- cubeRoot.rotation.order='XYZ';
+ for(const f of FACES){const basis=GEOM[f];for(let i=0;i<9;i++){
+  const row=Math.floor(i/3),col=i%3;const p=vec(basis.n).addScaledVector(vec(basis.right),col-1).addScaledVector(vec(basis.down),row-1);const key=`${Math.round(p.x)},${Math.round(p.y)},${Math.round(p.z)}`;const cubie=lookup[key];
+  const sticker=new THREE.Mesh(stickerGeo,stickerMats[state[f][i]]);sticker.position.copy(vec(basis.n)).multiplyScalar(.502);sticker.rotation.copy(stickerRotation(f));sticker.userData={face:f,index:i,colour:state[f][i]};cubie.add(sticker);stickerMeshes.push(sticker);stickerMap[`${f}${i}`]=sticker;
+ }}
+ cubeRoot.rotation.set(Math.PI/2,0,0);cubeRoot.rotation.order='XYZ';
  updateViewIndicator();
 }
 const FACE_POSITION={U:'top',R:'right',F:'front',D:'bottom',L:'left',B:'back'};
@@ -519,16 +107,8 @@ function getFrontFace(){
  return best;
 }
 function updateViewIndicator(){
- const f=getFrontFace();
-
-   if(cubeSize!==3){
-   $('viewIndicator').textContent=`Currently showing: ${FACE_POSITION[f].toUpperCase()} face (${f})`;
-   return;
-  }
-
-  const colour=facelets[f]?.[4]||DEFAULT[f];
-  const name=COLORS[colour]?.name||'Unknown';
-  $('viewIndicator').textContent=`Currently showing: ${name.toUpperCase()} face (${f}) · ${FACE_POSITION[f]}`;
+ const f=getFrontFace(),colour=facelets[f]?.[4]||DEFAULT[f],name=COLORS[colour]?.name||'Unknown';
+ $('viewIndicator').textContent=`Currently showing: ${name.toUpperCase()} face (${f}) · ${FACE_POSITION[f]}`;
 }
 function animateCubeOrientation(axis,angle){
  if(navigationBusy||busy)return;
@@ -579,21 +159,7 @@ function render(){requestAnimationFrame(render);renderer.render(scene,camera);}r
 const raycaster=new THREE.Raycaster(),pointerNdc=new THREE.Vector2();
 function paintAt(clientX,clientY){
  if(!editing||busy)return;const rect=renderer.domElement.getBoundingClientRect();if(!rect.width||!rect.height)return;pointerNdc.x=((clientX-rect.left)/rect.width)*2-1;pointerNdc.y=-((clientY-rect.top)/rect.height)*2+1;raycaster.setFromCamera(pointerNdc,camera);scene.updateMatrixWorld(true);const hits=raycaster.intersectObjects(cubies,true).filter(hit=>hit.object.userData&&hit.object.userData.face);if(!hits.length){setStatus('No sticker selected. Click directly on a coloured sticker on the visible face.','warn');return;}
-  const sticker=hits[0].object;
-  const {face,index}=sticker.userData;
-  facelets[face][index]=selected;
-  sticker.userData.colour=selected;
-  sticker.material=stickerMats[selected];
-  alreadySolved=false;
-  updateColourCounts();
-  updateViewIndicator();
-  invalidateSolution();
-
-  const faceName=cubeSize===3
-   ?(COLORS[facelets[face][4]]?.name||'unknown-colour')
-   :FACE_POSITION[face];
-
-  setStatus(`${COLORS[selected].name} painted onto ${faceName} face · sticker ${index+1}/${stickersPerFace()}.`,'good');
+ const sticker=hits[0].object;const {face,index}=sticker.userData;facelets[face][index]=selected;sticker.userData.colour=selected;sticker.material=stickerMats[selected];alreadySolved=false;updateColourCounts();updateViewIndicator();invalidateSolution();const faceName=COLORS[facelets[face][4]]?.name||'face with an unknown centre';setStatus(`${COLORS[selected].name} painted onto ${faceName} face · sticker ${index+1}/9.`, 'good');
 }
 renderer.domElement.addEventListener('pointerdown',e=>{if(busy||navigationBusy)return;dragging=true;pointerStart={x:e.clientX,y:e.clientY};lastPointer={x:e.clientX,y:e.clientY};renderer.domElement.setPointerCapture(e.pointerId);});
 renderer.domElement.addEventListener('pointermove',e=>{if(!dragging||!lastPointer)return;lastPointer={x:e.clientX,y:e.clientY};});
@@ -606,680 +172,49 @@ function getSolverString(){
  const counts={};for(const f of FACES)for(const c of facelets[f])counts[c]=(counts[c]||0)+1;for(const c of Object.keys(COLORS).filter(c=>c!==BLANK))if(counts[c]!==9)throw new Error(`${COLORS[c].name} appears ${counts[c]||0} times. Each colour must appear exactly 9 times.`);
  const colourToFace={};for(const f of FACES)colourToFace[facelets[f][4]]=f;return FACES.map(f=>facelets[f].map(c=>{if(!colourToFace[c])throw new Error('A sticker colour does not match one of the six centre colours.');return colourToFace[c];}).join('')).join('');
 }
- function get2x2Faces(){
- const faces={};
-
- for(const f of FACES){
-  const stickers=facelets[f];
-
-  if(!Array.isArray(stickers)||stickers.length!==4){
-   throw new Error(`Face ${f} must have exactly 4 stickers.`);
-  }
-
-  const invalid=stickers.filter(c=>!COLORS[c]||c===BLANK).length;
-  if(invalid){
-   throw new Error(`Face ${f} has ${invalid} unpainted or invalid stickers.`);
-  }
-
-  faces[f]=[...stickers];
- }
-
- const validation=size2x2.validate(faces);
-
- if(!validation.ok){
-  throw new Error(validation.errors.join(' '));
- }
-
- return faces;
-}
-
-function get4x4Faces(){
- const colourToFace={
-  W:'U',
-  R:'R',
-  G:'F',
-  Y:'D',
-  O:'L',
-  B:'B'
- };
-
- const faces={};
- const counts={W:0,R:0,G:0,Y:0,O:0,B:0};
-
- for(const f of FACES){
-  const stickers=facelets[f];
-
-  if(!Array.isArray(stickers)||stickers.length!==16){
-   throw new Error(`Face ${f} must have exactly 16 stickers.`);
-  }
-
-  faces[f]=stickers.map((colour,index)=>{
-   if(!colourToFace[colour]){
-    throw new Error(`Face ${f}, sticker ${index+1}, has an invalid or unpainted colour.`);
-   }
-
-   counts[colour]++;
-   return colourToFace[colour];
-  });
- }
-
- for(const colour of Object.keys(counts)){
-  if(counts[colour]!==16){
-   throw new Error(`${COLORS[colour].name} appears ${counts[colour]} times. Each colour must appear exactly 16 times.`);
-  }
- }
-
- return faces;
-}
-function parseMove(move){
- const token=String(move).trim();
-
- const rotation=token.match(/^([xyz])([2']?)$/);
-
- if(rotation){
-  const axis=rotation[1];
-  const suffix=rotation[2];
-
-  return {
-   face:({x:'R',y:'U',z:'F'})[axis],
-   axis,
-   layer:1,
-   sign:suffix==="'"?1:-1,
-   turns:suffix==='2'?2:1,
-   rotation:true,
-   slice:false,
-   wide:false
-  };
- }
-
-   const match=token.match(/^([2-5])?([URFDLB])(w)?([2']?)$/);
-
-  if(!match){
-   throw new Error(`Unsupported cube move: ${token}`);
-  }
-
-  const [,depthPrefix,face,wideSuffix,suffix]=match;
-
-  const axis={R:'x',L:'x',U:'y',D:'y',F:'z',B:'z'}[face];
-  const layer={R:1,L:-1,U:1,D:-1,F:1,B:-1}[face];
-
-  let sign={R:-1,L:1,U:-1,D:1,F:-1,B:1}[face];
-
-  if(suffix==="'")sign*=-1;
-
-  const depth=depthPrefix
-   ?Number(depthPrefix)
-   :(wideSuffix?2:1);
-
-  return {
-   face,
-   axis,
-   layer,
-   sign,
-   depth,
-   turns:suffix==='2'?2:1,
-   rotation:false,
-   slice:Boolean(depthPrefix&&!wideSuffix),
-   wide:Boolean(wideSuffix)
-  };
- }
-
- function rotateQuarter(v,axis,sign){
-  const [x,y,z]=v;
-
-  if(axis==='x')return sign>0?[x,-z,y]:[x,z,-y];
-  if(axis==='y')return sign>0?[z,y,-x]:[-z,y,x];
-
-  return sign>0?[-y,x,z]:[y,-x,z];
- }
-
- function simulateMovesOnStickers(startState,moves){
- const size=cubeSize;
- const stickers=[];
- const offset=(size-1)/2;
-
- for(const f of FACES){
-  const g=GEOM[f];
-
-  for(let i=0;i<size*size;i++){
-   const row=Math.floor(i/size);
-   const col=i%size;
-
-   const pos=size===2
-    ?g.n.map((v,k)=>v+g.right[k]*(col*2-1)+g.down[k]*(row*2-1))
-    :g.n.map((v,k)=>v*offset+g.right[k]*(col-offset)+g.down[k]*(row-offset));
-
-   stickers.push({
-    pos,
-    normal:[...g.n],
-    colour:startState[f][i]
-   });
-  }
- }
-
- for(const move of moves){
-  const parsed=parseMove(move);
-  const axisIndex={x:0,y:1,z:2}[parsed.axis];
-
-  for(const sticker of stickers){
-   const coordinate=sticker.pos[axisIndex];
-
-   let selected=false;
-
-   if(parsed.rotation){
-    selected=true;
-     }else if(size>=3){
-     const offset=(size-1)/2;
-     const targetDepth=parsed.depth;
-
-     if(parsed.wide){
-      selected=false;
-
-      for(let d=1;d<=targetDepth;d++){
-       const target=parsed.layer*(offset-(d-1));
-
-       if(Math.abs(coordinate-target)<0.001){
-        selected=true;
-        break;
-       }
-      }
-     }else{
-      const target=parsed.layer*(offset-(targetDepth-1));
-      selected=Math.abs(coordinate-target)<0.001;
-     }
-    }else{
-     selected=Math.abs(coordinate-parsed.layer)<0.001;
-    }
-   }
-
-   if(!selected)continue;
-
-   for(let t=0;t<parsed.turns;t++){
-    sticker.pos=rotateQuarter(sticker.pos,parsed.axis,parsed.sign);
-    sticker.normal=rotateQuarter(sticker.normal,parsed.axis,parsed.sign);
-   }
-  }
- }
-
- const normalFace={};
- for(const f of FACES){
-  normalFace[GEOM[f].n.join(',')]=f;
- }
-
- const result={};
- for(const f of FACES){
-  result[f]=Array(size*size).fill(null);
- }
-
- for(const sticker of stickers){
-  const f=normalFace[sticker.normal.join(',')];
-
-  if(!f)throw new Error('Internal sticker-check error.');
-
-  const g=GEOM[f];
-  const colDot=sticker.pos.reduce((sum,v,k)=>sum+v*g.right[k],0);
-  const rowDot=sticker.pos.reduce((sum,v,k)=>sum+v*g.down[k],0);
-
-  const col=size===2
-   ?Math.round((colDot+1)/2)
-   :Math.round(colDot+offset);
-
-  const row=size===2
-   ?Math.round((rowDot+1)/2)
-   :Math.round(rowDot+offset);
-
-  if(row<0||row>=size||col<0||col>=size){
-   throw new Error('Internal sticker-grid error.');
-  }
-
-  result[f][row*size+col]=sticker.colour;
- }
-
+function parseMove(move){const face=move[0],suffix=move.slice(1),axis={R:'x',L:'x',U:'y',D:'y',F:'z',B:'z'}[face],layer={R:1,L:-1,U:1,D:-1,F:1,B:-1}[face];let sign={R:-1,L:1,U:-1,D:1,F:-1,B:1}[face];if(suffix==="'")sign*=-1;return {face,axis,layer,sign,turns:suffix==='2'?2:1};}
+function rotateQuarter(v,axis,sign){const [x,y,z]=v;if(axis==='x')return sign>0?[x,-z,y]:[x,z,-y];if(axis==='y')return sign>0?[z,y,-x]:[-z,y,x];return sign>0?[-y,x,z]:[y,-x,z];}
+function simulateMovesOnStickers(startState,moves){
+ const stickers=[];for(const f of FACES){const g=GEOM[f];for(let i=0;i<9;i++){const row=Math.floor(i/3),col=i%3,pos=g.n.map((v,k)=>v+g.right[k]*(col-1)+g.down[k]*(row-1));stickers.push({pos,normal:[...g.n],colour:startState[f][i]});}}
+ for(const move of moves){const parsed=parseMove(move),axisIndex={x:0,y:1,z:2}[parsed.axis];for(const sticker of stickers){if(sticker.pos[axisIndex]!==parsed.layer)continue;for(let t=0;t<parsed.turns;t++){sticker.pos=rotateQuarter(sticker.pos,parsed.axis,parsed.sign);sticker.normal=rotateQuarter(sticker.normal,parsed.axis,parsed.sign);}}}
+ const normalFace={};for(const f of FACES)normalFace[GEOM[f].n.join(',')]=f;const result={};for(const f of FACES)result[f]=Array(9).fill(null);
+ for(const sticker of stickers){const f=normalFace[sticker.normal.join(',')];if(!f)throw new Error('Internal sticker-check error.');const g=GEOM[f],col=sticker.pos.reduce((sum,v,k)=>sum+v*g.right[k],0)+1,row=sticker.pos.reduce((sum,v,k)=>sum+v*g.down[k],0)+1;result[f][row*3+col]=sticker.colour;}
  return result;
 }
 function stateToSolverString(state,colourToFace){return FACES.map(f=>state[f].map(c=>colourToFace[c]).join('')).join('');}
 function roundedVector(v){return [Math.round(v.x),Math.round(v.y),Math.round(v.z)];}
 function getRenderedFacelets(){
- const size=cubeSize;
- cubeRoot.updateMatrixWorld(true);
-
- const inverseRoot=cubeRoot.matrixWorld.clone().invert();
- const rootQ=new THREE.Quaternion();
- cubeRoot.getWorldQuaternion(rootQ);
- const inverseRootQ=rootQ.clone().invert();
-
- const normalFace={};
- for(const f of FACES)normalFace[GEOM[f].n.join(',')]=f;
-
- const result={};
- for(const f of FACES)result[f]=Array(size*size).fill(null);
-
- for(const sticker of stickerMeshes){
-  const worldPos=new THREE.Vector3();
-  sticker.getWorldPosition(worldPos);
-  const pos=worldPos.applyMatrix4(inverseRoot);
-
-  const worldQ=new THREE.Quaternion();
-  sticker.getWorldQuaternion(worldQ);
-  const localQ=inverseRootQ.clone().multiply(worldQ);
-  const normal=roundedVector(new THREE.Vector3(0,0,1).applyQuaternion(localQ));
-
-  const f=normalFace[normal.join(',')];
-  if(!f)throw new Error('3D model check: sticker is facing an unknown direction.');
-
-  const g=GEOM[f];
-  const col=Math.round(pos.dot(vec(g.right))/1.02+(size-1)/2);
-  const row=Math.round(pos.dot(vec(g.down))/1.02+(size-1)/2);
-
-  if(row<0||row>=size||col<0||col>=size){
-   throw new Error('3D model check: sticker moved outside its face grid.');
-  }
-
-  result[f][row*size+col]=sticker.userData.colour;
- }
-
+ cubeRoot.updateMatrixWorld(true);const inverseRoot=cubeRoot.matrixWorld.clone().invert(),rootQ=new THREE.Quaternion();cubeRoot.getWorldQuaternion(rootQ);const inverseRootQ=rootQ.clone().invert();
+ const normalFace={};for(const f of FACES)normalFace[GEOM[f].n.join(',')]=f;const result={};for(const f of FACES)result[f]=Array(9).fill(null);
+ for(const sticker of stickerMeshes){const worldPos=new THREE.Vector3();sticker.getWorldPosition(worldPos);const pos=worldPos.applyMatrix4(inverseRoot);const worldQ=new THREE.Quaternion();sticker.getWorldQuaternion(worldQ);const localQ=inverseRootQ.clone().multiply(worldQ);const normal=roundedVector(new THREE.Vector3(0,0,1).applyQuaternion(localQ));const f=normalFace[normal.join(',')];if(!f)throw new Error('3D model check: sticker is facing an unknown direction.');const g=GEOM[f],col=Math.round(pos.dot(vec(g.right)))+1,row=Math.round(pos.dot(vec(g.down)))+1;if(row<0||row>2||col<0||col>2)throw new Error('3D model check: sticker moved outside its face grid.');result[f][row*3+col]=sticker.userData.colour;}
  return result;
 }
 function statesMatch(a,b){return FACES.every(f=>a[f].every((c,i)=>c===b[f][i]));}
 function verifyRenderedStep(){const expected=simulateMovesOnStickers(facelets,solution.slice(0,stepIndex));const actual=getRenderedFacelets();return statesMatch(expected,actual);}
 function snapObjectToGrid(obj){
- const snapPosition=value=>{
-  if(cubeSize===2)return Math.sign(value)*0.51;
-
-  if(cubeSize===4){
-   return (Math.round(value/1.02-0.5)+0.5)*1.02;
-  }
-
-  return Math.round(value/1.02)*1.02;
- };
-
- obj.position.set(
-  snapPosition(obj.position.x),
-  snapPosition(obj.position.y),
-  snapPosition(obj.position.z)
- );
-
- const m=new THREE.Matrix4().makeRotationFromQuaternion(obj.quaternion);
- const x=new THREE.Vector3().setFromMatrixColumn(m,0);
- const y=new THREE.Vector3().setFromMatrixColumn(m,1);
- const z=new THREE.Vector3().setFromMatrixColumn(m,2);
-
- x.set(Math.round(x.x),Math.round(x.y),Math.round(x.z));
- y.set(Math.round(y.x),Math.round(y.y),Math.round(y.z));
- z.set(Math.round(z.x),Math.round(z.y),Math.round(z.z));
-
- obj.quaternion.setFromRotationMatrix(
-  new THREE.Matrix4().makeBasis(x,y,z)
- );
+ obj.position.set(Math.round(obj.position.x/1.02)*1.02,Math.round(obj.position.y/1.02)*1.02,Math.round(obj.position.z/1.02)*1.02);
+ const m=new THREE.Matrix4().makeRotationFromQuaternion(obj.quaternion);const x=new THREE.Vector3().setFromMatrixColumn(m,0),y=new THREE.Vector3().setFromMatrixColumn(m,1),z=new THREE.Vector3().setFromMatrixColumn(m,2);x.set(Math.round(x.x),Math.round(x.y),Math.round(x.z));y.set(Math.round(y.x),Math.round(y.y),Math.round(y.z));z.set(Math.round(z.x),Math.round(z.y),Math.round(z.z));obj.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));
 }
-
 function animateMove(move,done){
- const version=animationVersion;
- const parsed=parseMove(move);
- const {axis,layer,sign,turns}=parsed;
-
- const pivot=new THREE.Group();
- cubeRoot.add(pivot);
-
-   const moving=cubies.filter(g=>{
-   if(parsed.rotation)return true;
-
-   const coordinate=g.position[axis];
-
-   if(cubeSize>=3){
-    const offset=(cubeSize-1)/2;
-    const targetDepth=parsed.depth;
-
-    if(parsed.wide){
-     for(let d=1;d<=targetDepth;d++){
-      const target=layer*(offset-(d-1));
-
-      if(Math.abs(coordinate-target)<0.001)return true;
-     }
-
-     return false;
-    }
-
-    const target=layer*(offset-(targetDepth-1));
-    return Math.abs(coordinate-target)<0.001;
-   }
-
-   return Math.sign(coordinate)===layer;
-  });
-
- moving.forEach(g=>pivot.attach(g));
-
- const target=sign*Math.PI/2*turns;
- const duration=Number($('speed').value)*turns;
- const start=performance.now();
-
- function frame(now){
-  if(version!==animationVersion)return;
-
-  const t=Math.min(1,(now-start)/duration);
-  pivot.rotation[axis]=target*(1-Math.pow(1-t,3));
-
-  if(t<1){
-   requestAnimationFrame(frame);
-   return;
-  }
-
-  pivot.updateMatrixWorld(true);
-
-  for(const g of moving){
-   cubeRoot.attach(g);
-   snapObjectToGrid(g);
-  }
-
-  cubeRoot.remove(pivot);
-  done?.();
- }
-
+ const version=animationVersion,{axis,layer,sign,turns}=parseMove(move),pivot=new THREE.Group();cubeRoot.add(pivot);const moving=cubies.filter(g=>Math.round(g.position[axis]/1.02)===layer);moving.forEach(g=>pivot.attach(g));const target=sign*Math.PI/2*turns,duration=Number($('speed').value)*turns,start=performance.now();
+ function frame(now){if(version!==animationVersion)return;const t=Math.min(1,(now-start)/duration);pivot.rotation[axis]=target*(1-Math.pow(1-t,3));if(t<1){requestAnimationFrame(frame);return;}pivot.updateMatrixWorld(true);for(const g of moving){cubeRoot.attach(g);snapObjectToGrid(g);}cubeRoot.remove(pivot);done?.();}
  requestAnimationFrame(frame);
 }
-function inverseMove(m){
- if(m.endsWith('2'))return m;
- if(m.endsWith("'"))return m.slice(0,-1);
- return m+"'";
-}
+function inverseMove(m){if(m.endsWith('2'))return m;if(m.endsWith("'"))return m[0];return m[0]+"'";}
 const FACE_NAMES={R:'right',L:'left',U:'top',D:'bottom',F:'front',B:'back'};
 function describeMove(m){
- const parsed=parseMove(m);
- const suffix=m.endsWith('2')?'2':m.endsWith("'")?"'":'';
-
- if(parsed.rotation){
-  const direction=suffix==="'"?'anticlockwise':'clockwise';
-  const amount=suffix==='2'?'180°':'90°';
-  return `Rotate the whole cube around the ${parsed.axis.toUpperCase()} axis ${amount} ${direction}.`;
- }
-
- const face=parsed.face;
- const faceName=cubeSize===3
-  ?(COLORS[facelets[face]?.[4]]?.name||'unknown-colour')
-  :FACE_POSITION[face];
-
- const turn=suffix==='2'
-  ?'180° — a half-turn (two quarter-turns)'
-  :`90° ${suffix==="'"?'anticlockwise':'clockwise'}`;
-
- if(parsed.slice){
-  return `Turn the inner layer next to the ${faceName} face (${FACE_NAMES[face]}) ${turn}.`;
- }
-
- if(parsed.wide){
-  return `Turn the two-layer wide section on the ${faceName} side (${FACE_NAMES[face]}) ${turn}.`;
- }
-
- return `Turn the ${faceName} face (${FACE_NAMES[face]}) ${turn}, looking straight at that face.`;
+ const face=m[0],suffix=m.slice(1),centre=facelets[face]?.[4],colour=COLORS[centre]?.name||'unknown-colour';
+ if(suffix==='2')return `Turn the ${colour} face (${FACE_NAMES[face]}) 180° — a half-turn (two quarter-turns).`;
+ return `Turn the ${colour} face (${FACE_NAMES[face]}) 90° ${suffix==="'"?'anticlockwise':'clockwise'}, looking straight at that face.`;
 }
-function updateProgress(){
- const total=solution.length;
- const stickerCount=stickersPerFace()*6;
-
- $('counter').textContent=total?`${stepIndex} / ${total} moves`:(alreadySolved?'Already solved':(editing?'Input mode':'Ready'));
- $('stepCount').textContent=`${stepIndex} / ${total} moves completed`;
- $('bar').style.width=total?`${stepIndex/total*100}%`:'0%';
-
- if(!total){
-  $('moveNumber').textContent=alreadySolved?'0 moves needed':'Ready for your colours';
-  $('move').textContent=alreadySolved?'SOLVED! 🎉':'3D CUBE';
-  $('move').style.color=alreadySolved?'var(--green)':'var(--cyan)';
-  $('instruction').textContent=alreadySolved?'Your cube is already completely solved. No turns are needed.':'Change the stickers that differ from your scrambled cube, then press “Solve this cube”.';
-  $('detail').textContent=alreadySolved?'All six faces are already uniform.':`The app will find a solution and verify all ${stickerCount} stickers.`;
-  return;
- }
-
- if(stepIndex>=total){
-  $('moveNumber').textContent=`${total} / ${total} moves completed`;
-  $('move').textContent='SOLVED! 🎉';
-  $('move').style.color='var(--green)';
-  $('instruction').textContent='All six faces are solved.';
-  $('detail').textContent=`The animated 3D cube has passed the final ${stickerCount}-sticker check.`;
-  return;
- }
-
-  const m=solution[stepIndex];
- const parsed=parseMove(m);
- const face=parsed.face;
-
- const moveLabel=parsed.rotation
-  ?'WHOLE CUBE'
-  :parsed.slice
-   ?'INNER LAYER'
-   :parsed.wide
-    ?'WIDE TURN'
-    :cubeSize===3
-     ?COLORS[facelets[face][4]].name.toUpperCase()
-     :FACE_POSITION[face].toUpperCase();
-
- const moveColor=cubeSize===3&&!parsed.rotation
-  ?COLORS[facelets[face][4]].hex
-  :'var(--cyan)';
-
- $('moveNumber').textContent=`Move ${stepIndex+1} of ${total}`;
- $('move').textContent=`${m} · ${moveLabel}`;
- $('move').style.color=moveColor;
- $('instruction').textContent=describeMove(m);
- $('detail').textContent='Follow the highlighted layer turn on the cube. The next move starts after this turn finishes. Use ← → ↑ ↓ to rotate the whole cube and inspect another face without changing the solution.';
-}
+function updateProgress(){const total=solution.length;$('counter').textContent=total?`${stepIndex} / ${total} moves`:(alreadySolved?'Already solved':(editing?'Input mode':'Ready'));$('stepCount').textContent=`${stepIndex} / ${total} moves completed`;$('bar').style.width=total?`${stepIndex/total*100}%`:'0%';if(!total){$('moveNumber').textContent=alreadySolved?'0 moves needed':'Ready for your colours';$('move').textContent=alreadySolved?'SOLVED! 🎉':'3D CUBE';$('move').style.color=alreadySolved?'var(--green)':'var(--cyan)';$('instruction').textContent=alreadySolved?'Your cube is already completely solved. No turns are needed.':'Change the stickers that differ from your scrambled cube, then press “Solve this cube”.';$('detail').textContent=alreadySolved?'All six faces are already uniform.':'The app will find a fast, near-optimal solution and verify all 54 stickers.';return;}if(stepIndex>=total){$('moveNumber').textContent=`${total} / ${total} moves completed`;$('move').textContent='SOLVED! 🎉';$('move').style.color='var(--green)';$('instruction').textContent='All six faces are solved.';$('detail').textContent='The animated 3D cube has passed the final 54-sticker check.';return;}const m=solution[stepIndex],moveColour=facelets[m[0]][4],colourName=COLORS[moveColour].name.toUpperCase();$('moveNumber').textContent=`Move ${stepIndex+1} of ${total}`;$('move').textContent=`${m} · ${colourName}`;$('move').style.color=COLORS[moveColour].hex;$('instruction').textContent=describeMove(m);$('detail').textContent='Follow the highlighted layer turn on the cube. The next move starts after this turn finishes. Use ← → ↑ ↓ to rotate the whole cube and inspect another face without changing the solution.';}
+function setControlState(enabled){$('previous').disabled=!enabled||stepIndex===0||busy;$('play').disabled=!enabled||busy;$('next').disabled=!enabled||stepIndex>=solution.length||busy;$('pause').disabled=!enabled||!playing;$('restart').disabled=!enabled||busy;}
 function stopPlayback(){playing=false;clearTimeout(playTimer);$('play').textContent='▶ Play slowly';if(solution.length)setControlState(true);}
-function finishAndVerify(){
- stopPlayback();
- try{
-  const modelOk=verifyRenderedStep();
-  const finalState=getRenderedFacelets();
-  const referenceIndex=cubeSize===3?4:0;
-  const faceSolved=FACES.every(f=>finalState[f].every(c=>c===finalState[f][referenceIndex]));
-  const stickerCount=stickersPerFace()*6;
-
-  if(!modelOk||!faceSolved){
-   setStatus('The 3D model failed its final check. The cube has NOT been marked solved. Press Restart and try again.','error');
-   return;
-  }
-
-  setStatus(`Verified: all ${stickerCount} stickers are in the correct solved positions. All 6 faces are solved! 🎉`,'good');
- }catch(e){
-  setStatus(`Final 3D verification failed: ${e.message}`,'error');
- }
-}
+function finishAndVerify(){stopPlayback();try{const modelOk=verifyRenderedStep(),finalState=getRenderedFacelets();const faceSolved=FACES.every(f=>finalState[f].every(c=>c===finalState[f][4]));if(!modelOk||!faceSolved){setStatus('The 3D model failed its final check. The cube has NOT been marked solved. Press Restart and try again.','error');return;}setStatus('Verified: all 54 stickers are in the correct solved positions. All 6 faces are solved! 🎉','good');}catch(e){setStatus(`Final 3D verification failed: ${e.message}`,'error');}}
 function doForward(){if(busy||stepIndex>=solution.length)return;busy=true;setControlState(true);const move=solution[stepIndex];animateMove(move,()=>{stepIndex++;busy=false;updateProgress();let match=false;try{match=verifyRenderedStep();}catch(e){}if(!match){stopPlayback();setStatus('The 3D animation did not match the verified move sequence. The cube has been stopped rather than showing a false result.','error');setControlState(false);return;}setControlState(true);if(stepIndex>=solution.length)finishAndVerify();else if(playing)playTimer=setTimeout(doForward,350);});}
 function doBackward(){if(busy||stepIndex<=0)return;busy=true;setControlState(true);const move=inverseMove(solution[stepIndex-1]);animateMove(move,()=>{stepIndex--;busy=false;updateProgress();let match=false;try{match=verifyRenderedStep();}catch(e){}if(!match){stopPlayback();setStatus('The previous-move animation failed its 3D check. Press Restart to return to the starting cube.','error');setControlState(false);return;}setControlState(true);});}
 $('solve').addEventListener('click',()=>{
  stopPlayback();
-   if(cubeSize===2){
-  const changedCount=FACES.reduce((n,f)=>n+facelets[f].filter((c,i)=>c!==DEFAULT[f]).length,0);
-
-  if(changedCount===0){
-   setStatus('No scrambled colours have been entered yet. Change the stickers to match your scrambled 2×2 cube, then try again.','error');
-   return;
-  }
-
-  $('solve').disabled=true;
-  setControlState(false);
-  setStatus('Checking the 2×2 cube and finding a solution…');
-
-  setTimeout(()=>{
-   try{
-    const faces=get2x2Faces();
-    const result=size2x2.solve(faces);
-
-    if(!result||!Array.isArray(result.moves)){
-     throw new Error('The 2×2 solver did not return a valid move list.');
-    }
-
-    const moves=result.moves.map(move=>move.name);
-    if(moves.some(move=>typeof move!=='string')){
-     throw new Error('The 2×2 solver returned an invalid move.');
-    }
-
-    const simulated=simulateMovesOnStickers(facelets,moves);
-    const solved=FACES.every(f=>simulated[f].every(c=>c===simulated[f][0]));
-
-    if(!solved){
-     throw new Error('The independent 2×2 move check did not end with six uniform faces.');
-    }
-
-    buildCubeFromFacelets(facelets);
-
-    if(!statesMatch(facelets,getRenderedFacelets())){
-     throw new Error('The 3D cube display does not match the entered 2×2 stickers.');
-    }
-
-    solution=moves;
-    stepIndex=0;
-    editing=false;
-    alreadySolved=moves.length===0;
-
-    $('edit').classList.remove('hide');
-    $('canvasHint').textContent='The same 3D cube is performing the 2×2 solution. Each move is shown with its face and turn angle.';
-
-    setStatus(solution.length
-     ?`2×2 solution found and independently verified: ${solution.length} moves. Starting the 3D animation…`
-     :'Your 2×2 cube is already solved. No moves are needed.','good');
-
-    $('solution').textContent=solution.length
-     ?`VERIFIED 2×2 SOLUTION · ${solution.length} moves\n`+solution.join('   ')
-     :'Already solved — no moves needed.';
-
-    updateProgress();
-    setControlState(solution.length>0);
-    $('restart').disabled=!solution.length;
-
-    if(solution.length){
-     playing=true;
-     $('play').textContent='▶ Playing';
-     setControlState(true);
-     setTimeout(()=>{if(playing)doForward();},300);
-    }else{
-     setControlState(false);
-    }
-   }catch(e){
-    setStatus(e.message||'The 2×2 cube could not be solved. Check the stickers you painted.','error');
-   }finally{
-    $('solve').disabled=false;
-   }
-  },50);
-
-  return;
- }
-
- if(cubeSize===4){
-  const changedCount=FACES.reduce(
-   (n,f)=>n+facelets[f].filter((c,i)=>c!==DEFAULT[f]).length,
-   0
-  );
-
-  if(changedCount===0){
-   setStatus('No scrambled colours have been entered yet. Change the stickers to match your scrambled 4×4 cube, then try again.','error');
-   return;
-  }
-
-  $('solve').disabled=true;
-  setControlState(false);
-  setStatus('Checking all 96 stickers and asking the 4×4 solving engine…');
-
-  setTimeout(async()=>{
-   try{
-        const faces=get4x4Faces();
-     let moves=null;
-
-     // First check whether one ordinary face turn solves the cube.
-     const oneTurnCandidates=FACES.flatMap(face=>[
-      face,
-      face+"'",
-      face+"2"
-     ]);
-
-     for(const candidate of oneTurnCandidates){
-      const test=simulateMovesOnStickers(facelets,[candidate]);
-      const solvedByOneTurn=FACES.every(f=>
-       test[f].every(c=>c===test[f][0])
-      );
-
-      if(solvedByOneTurn){
-       moves=[candidate];
-       break;
-      }
-     }
-
-     // Use the full solver only when one turn is not enough.
-     if(!moves){
-      moves=await request4x4Solution(faces);
-     }
-
-     if(!Array.isArray(moves)||moves.some(move=>typeof move!=='string')){
-      throw new Error('The 4×4 solver returned an invalid move list.');
-     }
-
-     // Stop at the first point where all six faces are solved.
-     for(let end=1;end<=moves.length;end++){
-      const partial=simulateMovesOnStickers(
-       facelets,
-       moves.slice(0,end)
-      );
-
-      const solvedAtThisPoint=FACES.every(f=>
-       partial[f].every(c=>c===partial[f][0])
-      );
-
-      if(solvedAtThisPoint){
-       moves=moves.slice(0,end);
-       break;
-      }
-     }
-
-    const simulated=simulateMovesOnStickers(facelets,moves);
-    const solved=FACES.every(f=>
-     simulated[f].every(c=>c===simulated[f][0])
-    );
-
-    if(!solved){
-     throw new Error('The independent 4×4 move check did not end with six uniform faces. No animation was started.');
-    }
-
-    buildCubeFromFacelets(facelets);
-
-    if(!statesMatch(facelets,getRenderedFacelets())){
-     throw new Error('The 3D cube display does not match the entered 4×4 stickers.');
-    }
-
-    solution=moves;
-    stepIndex=0;
-    editing=false;
-    alreadySolved=moves.length===0;
-
-    $('edit').classList.remove('hide');
-    $('canvasHint').textContent='The same 3D cube is performing the 4×4 solution, including wide and inner-layer turns.';
-
-    setStatus(solution.length
-     ?`4×4 solution found and independently checked: ${solution.length} moves. Starting the 3D animation…`
-     :'Your 4×4 cube is already solved. No moves are needed.','good');
-
-    $('solution').textContent=solution.length
-     ?`CHECKED 4×4 SOLUTION · ${solution.length} moves\n`+solution.join('   ')
-     :'Already solved — no moves needed.';
-
-    updateProgress();
-    setControlState(solution.length>0);
-    $('restart').disabled=!solution.length;
-
-    if(solution.length){
-     playing=true;
-     $('play').textContent='▶ Playing';
-     setControlState(true);
-     setTimeout(()=>{if(playing)doForward();},300);
-    }else{
-     setControlState(false);
-    }
-   }catch(e){
-    setStatus(e.message||'The 4×4 cube could not be solved. Check the stickers you painted.','error');
-   }finally{
-    $('solve').disabled=false;
-   }
-  },50);
-
-  return;
- }
  const changedCount=FACES.reduce((n,f)=>n+facelets[f].filter((c,i)=>c!==DEFAULT[f]).length,0);
  if(changedCount===0){setStatus('No scrambled colours have been entered yet. This 3D cube is still in its normal solved colour layout. Change the stickers to match your scrambled cube, then try again.','error');return;}
  let faceString,colourToFace={};try{faceString=getSolverString();for(const f of FACES)colourToFace[facelets[f][4]]=f;}catch(e){setStatus(e.message,'error');return;}
@@ -1314,84 +249,7 @@ $('restart').addEventListener('click',()=>{stopPlayback();stepIndex=0;buildCubeF
 $('edit').addEventListener('click',()=>{stopPlayback();solution=[];stepIndex=0;alreadySolved=false;editing=true;$('edit').classList.add('hide');$('solution').textContent='Move instructions will appear here after the cube is checked.';buildCubeFromFacelets(facelets);updateProgress();setControlState(false);$('canvasHint').textContent='Click stickers that differ from your real cube · swipe or press ← → ↑ ↓ to reveal the other faces';setStatus('Colour editing is enabled. Change the stickers directly on the 3D cube.');});
 $('reset').addEventListener('click',()=>{stopPlayback();solution=[];stepIndex=0;editing=true;resetFacelets();buildCubeFromFacelets(facelets);$('edit').classList.add('hide');$('solution').textContent='Move instructions will appear here after the cube is checked.';updateColourCounts();updateProgress();setControlState(false);$('canvasHint').textContent='Click a sticker that differs from your real cube · every click updates the 3D model';setStatus('Cube reset to its normal solved colours. Change only the stickers that differ from your scrambled cube.');updateViewIndicator();});
 $('demo').addEventListener('click',()=>{alreadySolved=false;if(!window.Cube){setStatus('The solver engine is still loading. Check your internet connection.','error');return;}try{const demo=new Cube();demo.move("R U R' F2 D L U2 B' R2 F' D2");const string=demo.asString(),toColour={U:DEFAULT.U,R:DEFAULT.R,F:DEFAULT.F,D:DEFAULT.D,L:DEFAULT.L,B:DEFAULT.B};let i=0;for(const f of FACES){facelets[f]=string.slice(i,i+9).split('').map(letter=>toColour[letter]);i+=9;}stopPlayback();solution=[];stepIndex=0;editing=true;buildCubeFromFacelets(facelets);$('edit').classList.add('hide');$('solution').textContent='Move instructions will appear here after the cube is checked.';updateColourCounts();updateProgress();setControlState(false);$('canvasHint').textContent='Demo scramble loaded. Press Solve this cube. Use ← → ↑ ↓ to move between faces with animation.';setStatus('Demo scramble painted onto the 3D model. Press “Solve this cube” to solve it.','good');}catch(e){setStatus('Could not load the demo scramble. Reload the page and try again.','error');}});
-$('cubeSize').addEventListener('change',()=>{
- if($('solve').disabled){
-  $('cubeSize').value=String(cubeSize);
-  return;
- }
 
- stopPlayback();
- cubeSize=Number($('cubeSize').value);
-
- solution=[];
- stepIndex=0;
- editing=true;
- alreadySolved=false;
-
- resetFacelets();
- buildCubeFromFacelets(facelets);
-
- $('edit').classList.add('hide');
- $('solution').textContent='Move instructions will appear here after the cube is checked.';
-
-   const is2x2=cubeSize===2;
-  const is4x4=cubeSize===4;
- document.querySelector('.tag').textContent=
-  `${cubeSize} × ${cubeSize} × ${cubeSize} · 3D INPUT + SOLVER`;
-
- document.querySelector('.intro').textContent=is2x2
-  ?'Enter your scrambled 2×2 cube by changing the stickers that differ. Choose a colour, click the matching stickers on the 3D model, and use the view buttons or arrow keys to reach all six faces. Hold your real cube with white on top, green in front and red on the right.'
-  :is4x4
-   ?'Enter your scrambled 4×4 cube by changing the stickers that differ. Use the view buttons or arrow keys to reach all six faces. Keep the standard orientation: white on top, green in front and red on the right. The 4×4 has movable centre pieces, so keep this orientation while entering the colours.'
-   :'The cube starts with its six normal Rubik’s Cube colours. Choose a colour, then click only the stickers whose colours are different on your scrambled cube. Each click changes that sticker on the 3D model immediately. Use ← → ↑ ↓ to rotate the whole cube and reveal the other faces. For the standard colour layout, hold your real cube with white on top, green in front and red on the right.';
-
- const tips=document.querySelectorAll('.tip');
-
- tips[0].innerHTML=is2x2
-  ?'<strong>How to enter it:</strong> A 2×2 cube has no centre stickers. Keep the standard orientation: white on top, green in front and red on the right. Change only the stickers that differ from your real cube.'
-  :is4x4
-   ?'<strong>How to enter it:</strong> A 4×4 has no fixed centre stickers. Keep white on top, green in front and red on the right as you enter the colours. Change only stickers that differ from your real cube.'
-   :'<strong>How to enter it:</strong> The 3D cube starts solved and fully coloured. Select a colour and click a sticker only when that sticker is a different colour on your real scrambled cube. You do not need to repaint stickers that already match. Rotate the cube to reach all six faces. Keep the centre colours in the same positions as your real cube; they identify the faces.';
-
- tips[1].innerHTML=is2x2
-  ?'<strong>Important:</strong> A 2×2 has no centre stickers. The solver checks the corner pieces and their orientation to determine whether your entered cube is physically possible.'
-  :is4x4
-   ?'<strong>Important:</strong> The 4×4 solver uses the standard colour layout: white opposite yellow, red opposite orange, and green opposite blue. Centre pieces can move, so do not use their current positions to decide which face is which.'
-   :'<strong>Important:</strong> For a standard cube, the usual centre layout is white opposite yellow, red opposite orange, and green opposite blue. This solver reads the centre colours you entered, so it can work out which face each colour belongs to.';
- updateProgress();
- setControlState(false);
- updateViewIndicator();
-
-    $('demo').classList.toggle('hide',is2x2||is4x4);
-
-  $('canvasHint').textContent=is2x2
-   ?'Click stickers that differ from your real 2×2 cube · changes appear immediately'
-   :is4x4
-    ?'Click stickers that differ from your real 4×4 cube · changes appear immediately'
-    :'Click any sticker that differs from your real cube · changes appear immediately';
-});
-  // Homepage navigation
-document.querySelectorAll('[data-cube-size]').forEach(button=>{
- button.addEventListener('click',()=>{
-  const selectedSize=button.dataset.cubeSize;
-
-  $('cubeSize').value=selectedSize;
-  $('cubeSize').dispatchEvent(new Event('change'));
-
-  $('homeScreen').classList.add('hide');
-  $('solverScreen').classList.remove('hide');
-
-  requestAnimationFrame(setViewSize);
- });
-});
-
-// Return to the homepage
-$('backHome').addEventListener('click',()=>{
- stopPlayback();
-
- $('solverScreen').classList.add('hide');
- $('homeScreen').classList.remove('hide');
-});
 resetFacelets();renderPalette();updateColourCounts();buildCubeFromFacelets(facelets);updateProgress();setControlState(false);updateViewIndicator();setStatus('Ready: the cube starts with its normal colours. Change the stickers that differ from your scrambled cube.');
 </script>
 </body>
